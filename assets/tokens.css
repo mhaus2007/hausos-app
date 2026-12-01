@@ -1,0 +1,548 @@
+/* =====================================================================
+   HIG-derived design tokens for a macOS-style web app (Linux desktop).
+   Read 2026-11-25 from https://developer.apple.com/design/human-interface-guidelines/
+   Values marked [convention] are observed macOS values or web adaptations,
+   not numbers stated by the HIG. Apple fonts / SF Symbols are NOT used.
+   Theme selection:
+     - default: follows OS via prefers-color-scheme
+     - <html data-theme="light"> or <html data-theme="dark"> forces a theme
+   ===================================================================== */
+
+/* ---------------------------------------------------------------------
+   Typography - https://developer.apple.com/design/human-interface-guidelines/typography
+   macOS default 13 px, minimum 10 px. Inter replaces SF Pro; JetBrains Mono replaces SF Mono.
+   system-ui / -apple-system are fallbacks only (use whatever is installed; nothing shipped).
+   --------------------------------------------------------------------- */
+:root {
+  --font-ui: "Inter", "InterVariable", system-ui, -apple-system, "Segoe UI", "Cantarell", "Noto Sans", "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "JetBrains Mono", "JetBrainsMono", ui-monospace, "DejaVu Sans Mono", "Liberation Mono", Menlo, Consolas, monospace;
+
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+  --weight-bold: 700;
+  --weight-heavy: 800;
+
+  /* macOS built-in text styles: size / line-height / weight / Inter tracking */
+  --text-large-title-size: 26px;  --text-large-title-line: 32px;  --text-large-title-weight: 400; --text-large-title-tracking: -0.020em;
+  --text-title1-size: 22px;       --text-title1-line: 26px;       --text-title1-weight: 400;      --text-title1-tracking: -0.018em;
+  --text-title2-size: 17px;       --text-title2-line: 22px;       --text-title2-weight: 400;      --text-title2-tracking: -0.013em;
+  --text-title3-size: 15px;       --text-title3-line: 20px;       --text-title3-weight: 400;      --text-title3-tracking: -0.009em;
+  --text-headline-size: 13px;     --text-headline-line: 16px;     --text-headline-weight: 700;    --text-headline-tracking: -0.003em;
+  --text-body-size: 13px;         --text-body-line: 16px;         --text-body-weight: 400;        --text-body-tracking: -0.003em;
+  --text-callout-size: 12px;      --text-callout-line: 15px;      --text-callout-weight: 400;     --text-callout-tracking: 0em;
+  --text-subheadline-size: 11px;  --text-subheadline-line: 14px;  --text-subheadline-weight: 400; --text-subheadline-tracking: 0.005em;
+  --text-footnote-size: 10px;     --text-footnote-line: 13px;     --text-footnote-weight: 400;    --text-footnote-tracking: 0.010em;
+  --text-caption1-size: 10px;     --text-caption1-line: 13px;     --text-caption1-weight: 400;    --text-caption1-tracking: 0.010em;
+  --text-caption2-size: 10px;     --text-caption2-line: 13px;     --text-caption2-weight: 500;    --text-caption2-tracking: 0.010em;
+  /* Mono runs 1px smaller than adjacent Inter text [convention] */
+  --text-mono-size: 12px;         --text-mono-line: 16px;
+  --text-min-size: 10px;          /* never go below */
+  /* Emphasised weights: Title1-2 700, Title3 600, Headline 800, Body/Callout/Sub/Footnote 600, Caption1 500, Caption2 600 */
+}
+
+/* ---------------------------------------------------------------------
+   Spacing & layout - https://developer.apple.com/design/human-interface-guidelines/layout
+   and .../accessibility (12px around bezelled controls, 24px around borderless ones).
+   Scale and shell sizes are [convention].
+   --------------------------------------------------------------------- */
+:root {
+  --space-0: 0;
+  --space-half: 2px;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;   /* standard window / pane content margin */
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+
+  --gap-bezelled: 12px;
+  --gap-borderless: 24px;
+
+  --toolbar-height: 52px;
+  --toolbar-height-compact: 38px;
+  --sidebar-width: 220px;   --sidebar-min: 180px;   --sidebar-max: 320px;
+  --list-pane-width: 320px; --list-pane-min: 260px;
+  --inspector-width: 280px; --inspector-min: 240px; --inspector-max: 400px;
+  --divider-width: 1px;     --divider-hit: 6px;
+  --window-min-width: 900px; --window-min-height: 600px;
+  --prose-max-width: 680px;
+  --sheet-width: 480px;     /* default; 400-640 range */
+  --alert-width: 260px;     /* macOS alerts are narrow, centred stack [convention] */
+  --popover-max-width: 360px;
+}
+
+/* ---------------------------------------------------------------------
+   Control sizes / hit targets - https://developer.apple.com/design/human-interface-guidelines/accessibility
+   macOS: default 28x28, minimum 20x20. Touch: default 44x44, minimum 28x28.
+   --------------------------------------------------------------------- */
+:root {
+  --hit-default: 28px;
+  --hit-min: 20px;
+  --control-height-regular: 28px;  /* hit area; visible bezel may be 24px */
+  --control-height-small: 22px;
+  --control-height-mini: 20px;
+  --control-height-large: 32px;
+  --row-height-table: 24px;        /* dense table row [convention]; hit area padded to >= 20 */
+  --row-height-table-comfortable: 28px;
+  --row-height-sidebar: 28px;      /* medium sidebar size [convention] */
+  --row-height-list: 44px;         /* two-line list rows [convention] */
+  --icon-size-sidebar: 16px;
+  --icon-size-toolbar: 18px;
+  --icon-size-inline: 14px;
+  --icon-size-empty: 44px;
+  --icon-stroke: 1.5px;
+}
+@media (pointer: coarse) {
+  :root {
+    --hit-default: 44px;
+    --hit-min: 28px;
+    --control-height-regular: 44px;
+    --control-height-small: 36px;
+    --row-height-table: 40px;
+    --row-height-sidebar: 40px;
+  }
+}
+
+/* ---------------------------------------------------------------------
+   Corner radii [convention] - HIG requires concentric corners
+   (https://developer.apple.com/design/human-interface-guidelines/toolbars ,
+    .../layout); numbers are observed macOS values.
+   --------------------------------------------------------------------- */
+:root {
+  --radius-window: 12px;
+  --radius-sheet: 12px;
+  --radius-popover: 10px;
+  --radius-menu: 10px;
+  --radius-menu-item: 6px;
+  --radius-card: 10px;
+  --radius-control: 6px;
+  --radius-control-small: 5px;
+  --radius-selection: 6px;
+  --radius-checkbox: 4px;
+  --radius-tooltip: 5px;
+  --radius-capsule: 999px;
+}
+
+/* ---------------------------------------------------------------------
+   Motion - https://developer.apple.com/design/human-interface-guidelines/motion
+   and .../accessibility (reduce motion). Durations are [convention].
+   --------------------------------------------------------------------- */
+:root {
+  --duration-instant: 0ms;
+  --duration-fast: 120ms;
+  --duration-base: 200ms;
+  --duration-slow: 300ms;
+  --duration-slower: 450ms;
+  --ease-standard: cubic-bezier(.25, .1, .25, 1);
+  --ease-enter: cubic-bezier(.2, .8, .2, 1);
+  --ease-exit: cubic-bezier(.4, 0, 1, 1);
+  --toast-min-visible: 8000ms;   /* anything holding an Undo action */
+}
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --duration-fast: 1ms;
+    --duration-base: 1ms;
+    --duration-slow: 1ms;
+    --duration-slower: 1ms;
+    --duration-fade: 150ms;      /* opacity-only fades may remain */
+  }
+}
+
+/* ---------------------------------------------------------------------
+   Colour: LIGHT (default) -
+   https://developer.apple.com/design/human-interface-guidelines/color
+   https://developer.apple.com/design/human-interface-guidelines/dark-mode
+   Semantic names follow AppKit/UIKit roles. Label alphas raised from macOS
+   defaults where needed to pass 4.5:1 (WCAG AA, per HIG accessibility page).
+   System colours: HIG published values (light). *-text variants pass 4.5:1 on
+   --background and --window-background.
+   --------------------------------------------------------------------- */
+:root,
+:root[data-theme="light"] {
+  color-scheme: light;
+
+  /* Labels (text + monochrome icons) */
+  --label: rgba(0, 0, 0, 0.85);
+  --secondary-label: rgba(0, 0, 0, 0.58);     /* >= 5:1 on white and on #ececec */
+  --tertiary-label: rgba(0, 0, 0, 0.30);      /* disabled text only */
+  --quaternary-label: rgba(0, 0, 0, 0.10);    /* watermarks only */
+  --placeholder-label: rgba(0, 0, 0, 0.58);
+  --link: #0a66d8;
+
+  /* Separators / grid */
+  --separator: rgba(0, 0, 0, 0.10);
+  --separator-strong: rgba(0, 0, 0, 0.22);
+  --opaque-separator: #dcdcdc;
+  --grid: #e6e6e6;
+  --control-border: rgba(0, 0, 0, 0.22);      /* >= 3:1 needs --separator-strong on inputs if no fill */
+
+  /* Fills (control and badge fills, iOS-style fill levels) */
+  --fill: rgba(120, 120, 128, 0.20);
+  --secondary-fill: rgba(120, 120, 128, 0.16);
+  --tertiary-fill: rgba(118, 118, 128, 0.12);
+  --quaternary-fill: rgba(116, 116, 128, 0.08);
+  --hover-fill: rgba(0, 0, 0, 0.05);
+  --pressed-fill: rgba(0, 0, 0, 0.10);
+
+  /* Backgrounds */
+  --background: #ffffff;                      /* content / control background (tables, editors) */
+  --secondary-background: #f5f5f7;
+  --window-background: #ececec;               /* window body, settings panes, under forms */
+  --under-page-background: #e3e3e3;
+  --grouped-background: #f2f2f7;              /* behind inset-grouped forms */
+  --grouped-secondary-background: #ffffff;    /* the grouped box itself */
+  --sidebar-background: #e8e8ea;
+  --toolbar-background: #f6f6f6;
+  --elevated-background: #ffffff;             /* popover, menu, sheet */
+  --alternating-row: #f4f5f5;
+  --text-background: #ffffff;
+
+  /* Accent and selection */
+  --accent: #0a66d8;                          /* fill under white text: 5.4:1 */
+  --accent-hover: #0a5cc4;
+  --accent-pressed: #0850aa;
+  --on-accent: #ffffff;
+  --accent-text: #0a66d8;                     /* accent used as text: >= 4.5:1 on window bg */
+  --accent-tint: rgba(10, 102, 216, 0.12);
+  --selected-content-background: #0a66d8;     /* selected row, focused list */
+  --selected-content-text: #ffffff;
+  --unemphasized-selected-background: #dcdcdc;/* selected row when list not focused */
+  --unemphasized-selected-text: rgba(0, 0, 0, 0.85);
+  --selected-text-background: #b3d7ff;
+  --find-highlight: #ffe600;
+  --focus-ring: rgba(10, 102, 216, 0.55);
+
+  /* System colours (HIG default light). Use for dots, chart marks, icons, badges. */
+  --system-red: rgb(255, 56, 60);
+  --system-orange: rgb(255, 141, 40);
+  --system-yellow: rgb(255, 204, 0);
+  --system-green: rgb(52, 199, 89);
+  --system-mint: rgb(0, 200, 179);
+  --system-teal: rgb(0, 195, 208);
+  --system-cyan: rgb(0, 192, 232);
+  --system-blue: rgb(0, 136, 255);
+  --system-indigo: rgb(97, 85, 245);
+  --system-purple: rgb(203, 48, 224);
+  --system-pink: rgb(255, 45, 85);
+  --system-brown: rgb(172, 127, 94);
+  --system-gray: rgb(142, 142, 147);
+  --system-gray2: rgb(174, 174, 178);
+  --system-gray3: rgb(199, 199, 204);
+  --system-gray4: rgb(209, 209, 214);
+  --system-gray5: rgb(229, 229, 234);
+  --system-gray6: rgb(242, 242, 247);
+
+  /* Text-safe variants (darker than HIG increased-contrast values), >= 4.5:1 on white and on #ececec */
+  --red-text: #c80014;
+  --orange-text: #a24a00;
+  --yellow-text: #865900;
+  --green-text: #00722a;
+  --blue-text: #0a66d8;
+  --purple-text: #9a28aa;
+  --pink-text: #c8103f;
+  --gray-text: #636366;
+
+  /* Role colours */
+  --destructive: #d1202f;                     /* button fill under white: 5.3:1 */
+  --destructive-hover: #bb1a28;
+  --on-destructive: #ffffff;
+  --success: var(--green-text);
+  --warning: var(--orange-text);
+  --danger: var(--red-text);
+  --info: var(--blue-text);
+
+  /* Shadows (https://developer.apple.com/design/human-interface-guidelines/materials) [convention] */
+  --shadow-color: rgba(0, 0, 0, 0.18);
+  --shadow-control: 0 0.5px 1px rgba(0, 0, 0, 0.12), 0 0 0 0.5px rgba(0, 0, 0, 0.10);
+  --shadow-popover: 0 8px 24px rgba(0, 0, 0, 0.16), 0 0 0 0.5px rgba(0, 0, 0, 0.12);
+  --shadow-menu: 0 6px 20px rgba(0, 0, 0, 0.18), 0 0 0 0.5px rgba(0, 0, 0, 0.14);
+  --shadow-sheet: 0 16px 48px rgba(0, 0, 0, 0.24), 0 0 0 0.5px rgba(0, 0, 0, 0.12);
+  --scrim: rgba(0, 0, 0, 0.18);               /* dims parent window under a sheet */
+
+  /* Materials - https://developer.apple.com/design/human-interface-guidelines/materials
+     Approximated with backdrop-filter; fallbacks used for reduced transparency. */
+  --material-blur: 24px;
+  --material-saturate: 170%;
+  --material-ultrathin-bg: rgba(246, 246, 246, 0.45);
+  --material-thin-bg: rgba(246, 246, 246, 0.62);
+  --material-regular-bg: rgba(242, 242, 242, 0.78);
+  --material-thick-bg: rgba(238, 238, 238, 0.90);
+  --material-sidebar-bg: rgba(232, 232, 234, 0.80);
+  --material-fallback: #f2f2f2;
+  --material-clear-dim: rgba(0, 0, 0, 0.35);  /* dim layer under clear glass over bright media */
+}
+
+/* ---------------------------------------------------------------------
+   Colour: DARK - https://developer.apple.com/design/human-interface-guidelines/dark-mode
+   Not an inversion: dimmer backgrounds, brighter foregrounds; elevated
+   surfaces are lighter than the window.
+   --------------------------------------------------------------------- */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --label: rgba(255, 255, 255, 0.85);
+    --secondary-label: rgba(255, 255, 255, 0.60);
+    --tertiary-label: rgba(255, 255, 255, 0.28);
+    --quaternary-label: rgba(255, 255, 255, 0.10);
+    --placeholder-label: rgba(255, 255, 255, 0.55);
+    --link: #4da3ff;
+    --separator: rgba(255, 255, 255, 0.10);
+    --separator-strong: rgba(255, 255, 255, 0.24);
+    --opaque-separator: #3d3d3d;
+    --grid: #1a1a1a;
+    --control-border: rgba(255, 255, 255, 0.24);
+    --fill: rgba(120, 120, 128, 0.36);
+    --secondary-fill: rgba(120, 120, 128, 0.32);
+    --tertiary-fill: rgba(118, 118, 128, 0.24);
+    --quaternary-fill: rgba(118, 118, 128, 0.18);
+    --hover-fill: rgba(255, 255, 255, 0.06);
+    --pressed-fill: rgba(255, 255, 255, 0.12);
+    --background: #1e1e1e;
+    --secondary-background: #262626;
+    --window-background: #2a2a2a;
+    --under-page-background: #191919;
+    --grouped-background: #1c1c1e;
+    --grouped-secondary-background: #2c2c2e;
+    --sidebar-background: #252527;
+    --toolbar-background: #2c2c2c;
+    --elevated-background: #333336;
+    --alternating-row: rgba(255, 255, 255, 0.04);
+    --text-background: #1e1e1e;
+    --accent: #0a6fe0;
+    --accent-hover: #1a7cf0;
+    --accent-pressed: #0962c8;
+    --on-accent: #ffffff;
+    --accent-text: #4da3ff;
+    --accent-tint: rgba(77, 163, 255, 0.18);
+    --selected-content-background: #0a6fe0;
+    --selected-content-text: #ffffff;
+    --unemphasized-selected-background: #464646;
+    --unemphasized-selected-text: rgba(255, 255, 255, 0.85);
+    --selected-text-background: #3f638b;
+    --find-highlight: #ffe600;
+    --focus-ring: rgba(77, 163, 255, 0.60);
+    --system-red: rgb(255, 66, 69);
+    --system-orange: rgb(255, 146, 48);
+    --system-yellow: rgb(255, 214, 0);
+    --system-green: rgb(48, 209, 88);
+    --system-mint: rgb(0, 218, 195);
+    --system-teal: rgb(0, 210, 224);
+    --system-cyan: rgb(60, 211, 254);
+    --system-blue: rgb(0, 145, 255);
+    --system-indigo: rgb(109, 124, 255);
+    --system-purple: rgb(219, 52, 242);
+    --system-pink: rgb(255, 55, 95);
+    --system-brown: rgb(183, 138, 102);
+    --system-gray: rgb(142, 142, 147);
+    --system-gray2: rgb(99, 99, 102);
+    --system-gray3: rgb(72, 72, 74);
+    --system-gray4: rgb(58, 58, 60);
+    --system-gray5: rgb(44, 44, 46);
+    --system-gray6: rgb(28, 28, 30);
+    --red-text: #ff6165;
+    --orange-text: #ffa056;
+    --yellow-text: #fedf43;
+    --green-text: #4ad968;
+    --blue-text: #5cb8ff;
+    --purple-text: #ea8dff;
+    --pink-text: #ff8ac4;
+    --gray-text: #aeaeb2;
+    --destructive: #e0283a;
+    --destructive-hover: #ec3a4b;
+    --on-destructive: #ffffff;
+    --shadow-color: rgba(0, 0, 0, 0.45);
+    --shadow-control: 0 0 0 0.5px rgba(255, 255, 255, 0.10);
+    --shadow-popover: 0 8px 28px rgba(0, 0, 0, 0.50), 0 0 0 0.5px rgba(255, 255, 255, 0.14);
+    --shadow-menu: 0 6px 24px rgba(0, 0, 0, 0.55), 0 0 0 0.5px rgba(255, 255, 255, 0.14);
+    --shadow-sheet: 0 16px 48px rgba(0, 0, 0, 0.60), 0 0 0 0.5px rgba(255, 255, 255, 0.12);
+    --scrim: rgba(0, 0, 0, 0.35);
+    --material-ultrathin-bg: rgba(40, 40, 40, 0.45);
+    --material-thin-bg: rgba(40, 40, 40, 0.62);
+    --material-regular-bg: rgba(44, 44, 46, 0.78);
+    --material-thick-bg: rgba(36, 36, 38, 0.90);
+    --material-sidebar-bg: rgba(37, 37, 39, 0.80);
+    --material-fallback: #2c2c2e;
+  }
+}
+
+/* Forced dark via [data-theme="dark"] - identical values to the media query above. */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --label: rgba(255, 255, 255, 0.85);
+  --secondary-label: rgba(255, 255, 255, 0.60);
+  --tertiary-label: rgba(255, 255, 255, 0.28);
+  --quaternary-label: rgba(255, 255, 255, 0.10);
+  --placeholder-label: rgba(255, 255, 255, 0.55);
+  --link: #4da3ff;
+  --separator: rgba(255, 255, 255, 0.10);
+  --separator-strong: rgba(255, 255, 255, 0.24);
+  --opaque-separator: #3d3d3d;
+  --grid: #1a1a1a;
+  --control-border: rgba(255, 255, 255, 0.24);
+  --fill: rgba(120, 120, 128, 0.36);
+  --secondary-fill: rgba(120, 120, 128, 0.32);
+  --tertiary-fill: rgba(118, 118, 128, 0.24);
+  --quaternary-fill: rgba(118, 118, 128, 0.18);
+  --hover-fill: rgba(255, 255, 255, 0.06);
+  --pressed-fill: rgba(255, 255, 255, 0.12);
+  --background: #1e1e1e;
+  --secondary-background: #262626;
+  --window-background: #2a2a2a;
+  --under-page-background: #191919;
+  --grouped-background: #1c1c1e;
+  --grouped-secondary-background: #2c2c2e;
+  --sidebar-background: #252527;
+  --toolbar-background: #2c2c2c;
+  --elevated-background: #333336;
+  --alternating-row: rgba(255, 255, 255, 0.04);
+  --text-background: #1e1e1e;
+  --accent: #0a6fe0;
+  --accent-hover: #1a7cf0;
+  --accent-pressed: #0962c8;
+  --on-accent: #ffffff;
+  --accent-text: #4da3ff;
+  --accent-tint: rgba(77, 163, 255, 0.18);
+  --selected-content-background: #0a6fe0;
+  --selected-content-text: #ffffff;
+  --unemphasized-selected-background: #464646;
+  --unemphasized-selected-text: rgba(255, 255, 255, 0.85);
+  --selected-text-background: #3f638b;
+  --find-highlight: #ffe600;
+  --focus-ring: rgba(77, 163, 255, 0.60);
+  --system-red: rgb(255, 66, 69);
+  --system-orange: rgb(255, 146, 48);
+  --system-yellow: rgb(255, 214, 0);
+  --system-green: rgb(48, 209, 88);
+  --system-mint: rgb(0, 218, 195);
+  --system-teal: rgb(0, 210, 224);
+  --system-cyan: rgb(60, 211, 254);
+  --system-blue: rgb(0, 145, 255);
+  --system-indigo: rgb(109, 124, 255);
+  --system-purple: rgb(219, 52, 242);
+  --system-pink: rgb(255, 55, 95);
+  --system-brown: rgb(183, 138, 102);
+  --system-gray: rgb(142, 142, 147);
+  --system-gray2: rgb(99, 99, 102);
+  --system-gray3: rgb(72, 72, 74);
+  --system-gray4: rgb(58, 58, 60);
+  --system-gray5: rgb(44, 44, 46);
+  --system-gray6: rgb(28, 28, 30);
+  --red-text: #ff6165;
+  --orange-text: #ffa056;
+  --yellow-text: #fedf43;
+  --green-text: #4ad968;
+  --blue-text: #5cb8ff;
+  --purple-text: #ea8dff;
+  --pink-text: #ff8ac4;
+  --gray-text: #aeaeb2;
+  --destructive: #e0283a;
+  --destructive-hover: #ec3a4b;
+  --on-destructive: #ffffff;
+  --shadow-color: rgba(0, 0, 0, 0.45);
+  --shadow-control: 0 0 0 0.5px rgba(255, 255, 255, 0.10);
+  --shadow-popover: 0 8px 28px rgba(0, 0, 0, 0.50), 0 0 0 0.5px rgba(255, 255, 255, 0.14);
+  --shadow-menu: 0 6px 24px rgba(0, 0, 0, 0.55), 0 0 0 0.5px rgba(255, 255, 255, 0.14);
+  --shadow-sheet: 0 16px 48px rgba(0, 0, 0, 0.60), 0 0 0 0.5px rgba(255, 255, 255, 0.12);
+  --scrim: rgba(0, 0, 0, 0.35);
+  --material-ultrathin-bg: rgba(40, 40, 40, 0.45);
+  --material-thin-bg: rgba(40, 40, 40, 0.62);
+  --material-regular-bg: rgba(44, 44, 46, 0.78);
+  --material-thick-bg: rgba(36, 36, 38, 0.90);
+  --material-sidebar-bg: rgba(37, 37, 39, 0.80);
+  --material-fallback: #2c2c2e;
+}
+
+/* ---------------------------------------------------------------------
+   Increased contrast - https://developer.apple.com/design/human-interface-guidelines/color
+   (system colours define increased-contrast variants; HIG increased-contrast values used.)
+   --------------------------------------------------------------------- */
+/* Applies to the OS scheme only; a forced data-theme keeps its normal-contrast values. */
+@media (prefers-contrast: more) and (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) {
+    --secondary-label: rgba(0, 0, 0, 0.72);
+    --separator: rgba(0, 0, 0, 0.30);
+    --control-border: rgba(0, 0, 0, 0.45);
+    --system-red: rgb(233, 21, 45);
+    --system-orange: rgb(197, 83, 0);
+    --system-yellow: rgb(161, 106, 0);
+    --system-green: rgb(0, 137, 50);
+    --system-blue: rgb(30, 110, 244);
+    --system-purple: rgb(176, 47, 194);
+    --system-pink: rgb(231, 18, 77);
+    --system-gray: rgb(108, 108, 112);
+  }
+}
+@media (prefers-contrast: more) and (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --secondary-label: rgba(255, 255, 255, 0.75);
+    --separator: rgba(255, 255, 255, 0.30);
+    --control-border: rgba(255, 255, 255, 0.45);
+    --system-red: rgb(255, 97, 101);
+    --system-orange: rgb(255, 160, 86);
+    --system-yellow: rgb(254, 223, 67);
+    --system-green: rgb(74, 217, 104);
+    --system-blue: rgb(92, 184, 255);
+    --system-purple: rgb(234, 141, 255);
+    --system-pink: rgb(255, 138, 196);
+    --system-gray: rgb(174, 174, 178);
+  }
+}
+
+/* ---------------------------------------------------------------------
+   Focus ring - https://developer.apple.com/design/human-interface-guidelines/accessibility
+   (keyboard focus indicator colour; macOS draws it outside the control, following its shape)
+   --------------------------------------------------------------------- */
+:root {
+  --focus-ring-width: 3px;
+  --focus-ring-offset: 1px;
+  --focus-ring-shadow: 0 0 0 var(--focus-ring-width) var(--focus-ring);
+}
+:where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline: var(--focus-ring-width) solid var(--focus-ring);
+  outline-offset: var(--focus-ring-offset);
+}
+
+/* ---------------------------------------------------------------------
+   Base - applies the tokens. https://developer.apple.com/design/human-interface-guidelines/typography
+   --------------------------------------------------------------------- */
+html {
+  font-family: var(--font-ui);
+  font-size: var(--text-body-size);
+  line-height: var(--text-body-line);
+  letter-spacing: var(--text-body-tracking);
+  font-optical-sizing: auto;
+  -webkit-font-smoothing: antialiased;
+  color: var(--label);
+  background: var(--window-background);
+}
+code, kbd, samp, pre, .mono, .num {
+  font-family: var(--font-mono);
+  font-size: var(--text-mono-size);
+  font-variant-ligatures: none;
+}
+.num { font-variant-numeric: tabular-nums; }
+
+/* Material helper - https://developer.apple.com/design/human-interface-guidelines/materials */
+.material-regular {
+  background: var(--material-regular-bg);
+  -webkit-backdrop-filter: blur(var(--material-blur)) saturate(var(--material-saturate));
+  backdrop-filter: blur(var(--material-blur)) saturate(var(--material-saturate));
+}
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .material-regular { background: var(--material-fallback); }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .material-regular { background: var(--material-fallback); -webkit-backdrop-filter: none; backdrop-filter: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 1ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 1ms !important;
+    scroll-behavior: auto !important;
+  }
+}

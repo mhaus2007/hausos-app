@@ -1,0 +1,20 @@
+/* HausOS app pages. Colours and sizes from tokens.css (copied from ~/.claude/design-library/hig/tokens.css). */
+@font-face { font-family: "Inter"; font-style: normal; font-weight: 100 900; font-display: swap;
+  src: url("InterVariable.woff2") format("woff2"); }
+* { box-sizing: border-box; }
+html { background: var(--background); color: var(--label); font-family: var(--font-ui);
+  font-size: var(--text-body-size); line-height: 1.6; -webkit-font-smoothing: antialiased; }
+body { margin: 0; }
+main { max-width: calc(var(--prose-max-width) + 2 * var(--space-5)); margin: 0 auto;
+  padding: var(--space-10) var(--space-5) var(--space-12); font-size: var(--text-title3-size); }
+h1 { font-size: var(--text-large-title-size); line-height: var(--text-large-title-line); font-weight: var(--weight-bold);
+  margin: 0 0 var(--space-3); }
+h2 { font-size: var(--text-title2-size); line-height: var(--text-title2-line); font-weight: var(--weight-bold);
+  margin: var(--space-8) 0 var(--space-2); }
+p, li { color: var(--label); max-width: var(--prose-max-width); }
+.lead { color: var(--secondary-label); font-size: var(--text-title2-size); line-height: 1.45; margin-top: 0; }
+ul { padding-left: var(--space-5); }
+a { color: var(--link); }
+a:focus-visible { outline: 2px solid transparent; border-radius: 2px; box-shadow: 0 0 0 var(--focus-ring-width) var(--accent-text); }
+footer { margin-top: var(--space-10); padding-top: var(--space-4); border-top: 1px solid var(--separator);
+  color: var(--secondary-label); font-size: var(--text-callout-size); }
